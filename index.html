@@ -1,259 +1,134 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal DECLA KNY</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DECLA KNY — Portal</title>
   <style>
-    :root {
-      --bg-deep: #061021;
-      --bg-card: #0c1f3d;
-      --bg-input: #08172e;
-      --border: rgba(96, 165, 250, 0.28);
-      --accent: #38bdf8;
-      --accent-strong: #0284c7;
-      --text: #e2e8f0;
-      --muted: #93c5fd;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Segoe UI", Arial, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top, rgba(14, 165, 233, 0.22), transparent 55%),
-        linear-gradient(160deg, var(--bg-deep), #091a36 55%, #040b17);
-      padding: 36px 16px;
-    }
-
-    .wrap {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.9rem;
-      letter-spacing: 0.04em;
-      color: #f0f9ff;
-    }
-
-    .subtitle {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .card {
-      background: rgba(12, 31, 61, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      margin-top: 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    label {
-      display: block;
-      margin-top: 10px;
-      margin-bottom: 4px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-    }
-
-    button {
-      margin-top: 14px;
-      padding: 10px 18px;
-      border: none;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-      color: #041124;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button:hover { filter: brightness(1.08); }
-
-    .metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .metric {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-
-    .metric span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .metric strong {
-      font-size: 1.2rem;
-      color: #7dd3fc;
-    }
-
-    .hidden { display: none; }
-    #status { color: #7dd3fc; min-height: 20px; }
+    body { font-family: system-ui, sans-serif; background: #0f1115; color: #f3f4f6; margin: 0; padding: 24px; }
+    .card { max-width: 520px; margin: 0 auto; background: #181b22; padding: 24px; border-radius: 12px; }
+    input, button { width: 100%; padding: 10px 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #2d3340; box-sizing: border-box; }
+    input { background: #0f1115; color: #fff; }
+    button { background: #2563eb; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tabs button { margin-top: 0; background: #242936; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .field { background: #10131a; padding: 10px; border-radius: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    .label { font-size: 12px; color: #9ca3af; }
+    .msg { margin-top: 12px; color: #fbbf24; min-height: 20px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Portal DECLA KNY</h1>
-    <p class="subtitle">Consulta en vivo desde la pestaña Jugadores</p>
-
-    <div class="card">
-      <label for="playerId">ID del jugador</label>
-      <input id="playerId" type="text" placeholder="Ej. 6549269547" />
-
-      <label for="password">PIN temporal o contraseña</label>
-      <input id="password" type="password" placeholder="Ingresa tu clave" />
-
-      <button id="loginBtn" type="button">Entrar</button>
-      <p id="status"></p>
+  <div class="card">
+    <h2>DECLA KNY</h2>
+    <div class="tabs">
+      <button type="button" id="tabActivate">Activar cuenta</button>
+      <button type="button" id="tabLogin">Iniciar sesión</button>
     </div>
 
-    <div id="profile" class="card hidden">
-      <h2 id="name"></h2>
-      <p><strong>ID:</strong> <span id="idOut"></span> · <strong>PILAR:</strong> <span id="pilar"></span></p>
-      <div class="metrics">
-        <div class="metric"><span>CE</span><strong id="ce"></strong></div>
-        <div class="metric"><span>CC</span><strong id="cc"></strong></div>
-        <div class="metric"><span>EP</span><strong id="ep"></strong></div>
+    <form id="authForm">
+      <input id="playerId" placeholder="ID del jugador" required />
+      <div id="pinWrap">
+        <input id="pin" placeholder="PIN temporal" required />
       </div>
-      <p><strong>Partidas 3T:</strong> <span id="partidas"></span></p>
-      <p><strong>Requisitos cumplidos:</strong> <span id="estrellas"></span></p>
-      <p><strong>Insignias:</strong> <span id="insignias"></span></p>
-      <p><strong>Consejo:</strong> <span id="consejo"></span></p>
-    </div>
+      <input id="password" type="password" placeholder="Crea tu contraseña (mín. 6 caracteres)" minlength="6" required />
+      <button type="submit" id="submitBtn">Activar y guardar contraseña</button>
+    </form>
+
+    <div class="msg" id="msg"></div>
+    <div class="grid" id="profile" hidden></div>
   </div>
 
-<div id="activationBox" class="card hidden">
-  <h3>Primer ingreso — Activar cuenta</h3>
-  <p id="activationHint" class="subtitle"></p>
+  <script>
+    const EXEC_URL = 'https://script.google.com/macros/s/AKfycbxIHG-DhReO_iK6orcutuI8YbX7TB28eZrB78in7-TsXD3KvfRmivepsiFa8Dam8n-8Ew/exec';
+    let mode = 'activate';
 
-  <label for="tempPin">PIN temporal</label>
-  <input id="tempPin" type="text" placeholder="PIN de la columna BH" />
+    const authForm = document.getElementById('authForm');
+    const pinWrap = document.getElementById('pinWrap');
+    const pinInput = document.getElementById('pin');
+    const passwordInput = document.getElementById('password');
+    const submitBtn = document.getElementById('submitBtn');
+    const msg = document.getElementById('msg');
+    const profileEl = document.getElementById('profile');
 
-  <label for="newPassword">Crea tu contraseña</label>
-  <input id="newPassword" type="password" placeholder="Mínimo 4 caracteres" />
+    document.getElementById('tabActivate').onclick = () => setMode('activate');
+    document.getElementById('tabLogin').onclick = () => setMode('login');
 
-  <button id="registerBtn" type="button">Guardar contraseña y entrar</button>
-</div>
-<script>
-  const API_URL = "https://script.google.com/macros/s/AKfycbwKDP6315LuYimPBHyAOwOJUbpmEmMgdF3reMhBwwkSAuM17mA-1SDz2HEePgiCwWZKbQ/exec";
+    function setMode(nextMode) {
+      mode = nextMode;
+      msg.textContent = '';
+      profileEl.hidden = true;
+      if (mode === 'activate') {
+        pinWrap.hidden = false;
+        pinInput.required = true;
+        passwordInput.placeholder = 'Crea tu contraseña (mín. 6 caracteres)';
+        submitBtn.textContent = 'Activar y guardar contraseña';
+      } else {
+        pinWrap.hidden = true;
+        pinInput.required = false;
+        passwordInput.placeholder = 'Tu contraseña';
+        submitBtn.textContent = 'Ver mi ficha';
+      }
+    }
 
-  async function postApi(payload) {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = 'Procesando...';
+      profileEl.hidden = true;
+
+      const payload = {
+        action: mode,
+        id: document.getElementById('playerId').value.trim(),
+        password: passwordInput.value
+      };
+      if (mode === 'activate') payload.pin = pinInput.value.trim();
+
+      try {
+        const res = await fetch(EXEC_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          msg.textContent = data.error || 'No se pudo completar la operación.';
+          return;
+        }
+        msg.textContent = mode === 'activate' ? 'Cuenta activada.' : 'Sesión iniciada.';
+        renderProfile(data.profile);
+      } catch {
+        msg.textContent = 'Error de conexión con el backend.';
+      }
     });
-    return res.json();
-  }
 
-  function renderProfile(p) {
-    document.getElementById("name").textContent = p.nombre;
-    document.getElementById("idOut").textContent = p.id;
-    document.getElementById("partidas").textContent = p.stats?.partidas ?? 0;
-    document.getElementById("estrellas").textContent = p.stats?.estrellas ?? "NO";
-    document.getElementById("insignias").textContent = p.stats?.insignias ?? 0;
-    document.getElementById("ce").textContent = p.ce;
-    document.getElementById("cc").textContent = p.cc;
-    document.getElementById("ep").textContent = p.ep;
-    document.getElementById("pilar").textContent = p.pilar;
-    document.getElementById("consejo").textContent = p.consejo || "Sin consejo registrado.";
-    document.getElementById("profile").classList.remove("hidden");
-    document.getElementById("activationBox").classList.add("hidden");
-  }
+    function renderProfile(p) {
+      const statusNorm = String(p.estado || '').trim().toUpperCase();
+      const scoreValue =
+        statusNorm === 'ALTERADO' || statusNorm === 'PENDIENTE' || !p.puntajeFinal || p.puntajeFinal === '—'
+          ? 'No aplica'
+          : p.puntajeFinal;
 
-  document.getElementById("loginBtn").addEventListener("click", async () => {
-    const id = document.getElementById("playerId").value.trim();
-    const password = document.getElementById("password").value.trim();
-    const status = document.getElementById("status");
-    const activationBox = document.getElementById("activationBox");
-
-    status.textContent = "Verificando...";
-    activationBox.classList.add("hidden");
-
-    try {
-      if (!password) {
-        const st = await postApi({ mode: "status", id });
-        if (!st.ok) {
-          status.textContent = st.error || "No se pudo verificar el ID.";
-          return;
-        }
-        if (st.needsActivation) {
-          document.getElementById("activationHint").textContent =
-            `Hola ${st.nombre}, es tu primer ingreso. Valida tu PIN temporal y crea tu contraseña.`;
-          activationBox.classList.remove("hidden");
-          status.textContent = "";
-          return;
-        }
-        status.textContent = "Esta cuenta ya está activa: escribe tu contraseña.";
-        return;
-      }
-
-      const data = await postApi({ mode: "login", id, password });
-      if (!data.ok) {
-        if (data.needsActivation) {
-          activationBox.classList.remove("hidden");
-        }
-        status.textContent = data.error || "No se pudo iniciar sesión.";
-        return;
-      }
-      renderProfile(data.player);
-      status.textContent = "";
-    } catch (err) {
-      status.textContent = "Error de conexión: " + err.message;
+      const items = [
+        ['ID', p.id, false],
+        ['Nombre', p.nombre, false],
+        ['Actividad', p.actividad, false],
+        ['Insignias cumple', p.insigniasCumple, false],
+        ['Maestro cumple', p.maestroCumple, false],
+        ['¿PILAR?', p.pilar, false],
+        ['Puntaje Final', scoreValue, false],
+        ['Estado', p.estado, false],
+        ['Consejo', p.consejo, true]
+      ];
+      profileEl.innerHTML = items.map(([k, v, full]) =>
+        `<div class="field${full ? ' full' : ''}"><div class="label">${k}</div><div>${escapeHtml(v)}</div></div>`
+      ).join('');
+      profileEl.hidden = false;
     }
-  });
 
-  document.getElementById("registerBtn").addEventListener("click", async () => {
-    const id = document.getElementById("playerId").value.trim();
-    const pin = document.getElementById("tempPin").value.trim();
-    const newPassword = document.getElementById("newPassword").value.trim();
-    const status = document.getElementById("status");
-    status.textContent = "Activando cuenta...";
-
-    try {
-      const data = await postApi({ mode: "register", id, pin, newPassword });
-      if (!data.ok) {
-        status.textContent = data.error || "No se pudo activar la cuenta.";
-        return;
-      }
-      renderProfile(data.player);
-      status.textContent = "Cuenta activada. En adelante entra solo con tu ID y contraseña.";
-    } catch (err) {
-      status.textContent = "Error de conexión: " + err.message;
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
-  });
-</script>
- </body>
+  </script>
+</body>
 </html>
